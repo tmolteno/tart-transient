@@ -1,0 +1,36 @@
+services:
+  download:
+    build:
+      context: ./download
+    environment:
+      - TARGET=${TARGET}
+    volumes:
+      - data-volume:/data_dir
+    restart: unless-stopped
+    logging:
+      driver: "json-file" # Or another logging driver like "local" or "syslog"
+      options:
+        max-size: "1m" # Maximum size of each log file before rotation
+        max-file: "3" # Number of rotated log files to keep
+
+  process:
+    build:
+      context: ./process
+    volumes:
+      - data-volume:/data_dir
+      - ~/candidates:/candidates
+    environment:
+      - TARGET=${TARGET}
+      - THRESHOLD=${THRESHOLD}
+    restart: unless-stopped
+    depends_on:
+      - download
+    logging:
+      driver: "json-file" # Or another logging driver like "local" or "syslog"
+      options:
+        max-size: "1m" # Maximum size of each log file before rotation
+        max-file: "3" # Number of rotated log files to keep
+
+volumes:
+  # Mounted on each container as /telescope_data, used for raw data and vis data. This is a hardcoded path in each container.
+  data-volume:
