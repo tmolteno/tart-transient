@@ -3,7 +3,7 @@ name = "tart_transient"
 version = "0.1.0"
 description = "Process TART data for transient events"
 authors = [{ name = "Tim Molteno", email = "tim@elec.ac.nz" }]
-license = { text = "MIT" }
+license = { text = "GPL-3.0-only" }
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
